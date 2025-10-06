@@ -1,0 +1,30 @@
+# Compiled binaries
+qising1d
+qising2d_qmc
+qising3d_qmc
+*.o
+*.out
+*.exe
+
+# Output data files
+*.txt
+*.dat
+
+# Visualization outputs
+*.png
+*.pdf
+*.jpg
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
