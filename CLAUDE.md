@@ -15,7 +15,9 @@ This repository implements the transverse field Ising model, which exhibits quan
 - **qising3d_qmc.c**: 3D Quantum Monte Carlo (Path Integral Monte Carlo)
 - **pcg_random.h**: PCG random number generator (used by QMC codes)
 - **scan_phase_transition.sh**: Shell script to scan phase transition
+- **finite_size_scaling.sh**: Shell script for finite size scaling data collection
 - **plot_quantum_transition.py**: Python visualization script
+- **analyze_finite_scaling.py**: Python script for finite size scaling analysis
 
 ## Physics
 
@@ -137,6 +139,70 @@ e^{-βH} ≈ (e^{-ΔτH_z} e^{-ΔτH_x})^M
 
 - **2D**: Γ_c ≈ 3.044 (same universality as 3D classical)
 - **3D**: Γ_c ≈ 5.70 (same universality as 4D classical)
+
+## Finite Size Scaling
+
+Finite size scaling (FSS) extracts critical exponents and precise critical points from finite systems.
+
+### Scaling Theory
+
+Near a quantum critical point, observables follow universal scaling forms:
+
+**Gap scaling**:
+```
+Δ(Γ, N) = N^(-z) f_Δ((Γ - Γ_c) N^(1/ν))
+```
+
+**Magnetization scaling**:
+```
+M(Γ, N) = N^(-β/ν) f_M((Γ - Γ_c) N^(1/ν))
+```
+
+where:
+- ν: correlation length exponent
+- z: dynamic exponent
+- β: order parameter exponent
+- f_Δ, f_M: universal scaling functions
+
+### Data Collapse
+
+When plotted as:
+- x-axis: (Γ - Γ_c) × N^(1/ν)
+- y-axis: Δ × N^z or M × N^(β/ν)
+
+Data from different system sizes should collapse onto a single curve.
+
+### 1D Critical Exponents
+
+For the 1D transverse field Ising model:
+- ν = 1.0 (correlation length)
+- z = 1.0 (dynamic)
+- β = 0.125 (magnetization, same as 2D classical Ising)
+
+### Running FSS Analysis
+
+1. **Generate data** for multiple system sizes:
+   ```bash
+   ./finite_size_scaling.sh > fss_data.txt
+   ```
+   Default: N = 6, 8, 10, 12, 14, 16; Γ = 0.5 to 1.5
+
+2. **Analyze and plot**:
+   ```bash
+   python3 analyze_finite_scaling.py fss_data.txt
+   ```
+   Generates:
+   - Gap vs Γ for each N
+   - Gap scaling: Δ ~ N^(-z) at Γ_c
+   - Data collapse plots
+   - Critical exponent extraction
+
+### Expected Results
+
+- **Critical point**: Γ_c ≈ 1.0 (from gap minimum)
+- **Gap at Γ_c**: Δ ∝ N^(-1) (straight line on log-log plot)
+- **Data collapse**: All curves merge when properly scaled
+- **Fitted z ≈ 1.0**: Confirms theoretical prediction
 
 ## Temperature Dependence
 
