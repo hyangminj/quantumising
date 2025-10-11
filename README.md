@@ -69,6 +69,8 @@ gcc -o qising3d_qmc qising3d_qmc.c -lm
 
 ## Usage
 
+### Basic Simulations
+
 ```bash
 # 1D exact diagonalization (N spins, Γ transverse field)
 ./qising1d 12 0.5    # N=12, Γ=0.5
@@ -82,6 +84,42 @@ done
 ./qising2d_qmc 16 3.0 10.0   # 16×16 lattice, Γ=3.0, β=10
 ./qising3d_qmc 8 5.5 10.0    # 8×8×8 lattice, Γ=5.5, β=10
 ```
+
+### Phase Transition Analysis
+
+```bash
+# Run phase transition scan for single system size
+./scan_phase_transition.sh > phase_scan.txt
+
+# Visualize results
+python3 plot_quantum_transition.py phase_scan.txt
+# Output: quantum_phase_transition.png
+```
+
+### Finite Size Scaling Analysis
+
+Finite size scaling (FSS) extracts precise critical points and critical exponents by analyzing multiple system sizes.
+
+```bash
+# Generate FSS data for N = 6, 8, 10, 12, 14, 16
+./finite_size_scaling.sh > fss_data.txt
+
+# Analyze and create data collapse plots
+python3 analyze_finite_scaling.py fss_data.txt
+# Output: finite_size_scaling.png
+```
+
+**What FSS reveals:**
+- Precise critical field Γ_c from gap minimum
+- Critical exponent z from gap scaling: Δ ~ N^(-z)
+- Data collapse verification of scaling theory
+- Confirmation of universality class
+
+**Expected results for 1D:**
+- Γ_c ≈ 1.0 (quantum critical point)
+- z ≈ 1.0 (dynamic exponent)
+- ν ≈ 1.0 (correlation length exponent)
+- β ≈ 0.125 (magnetization exponent)
 
 ## Output Format
 
